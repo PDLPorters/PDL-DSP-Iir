@@ -26,18 +26,15 @@ IIR filters, so it is included here.
 =cut
 =head1 FUNCTIONS
 
-
-
 =cut
-=head2
-
-The function C<moving_average> calls one of the lower level functions
-C<mov_avg> or C<multi_pass_mov_avg>, but they can be used directly as
-well.
-
 =head2  moving_average
 
 =for ref
+
+Calls one of the lower level functions C<mov_avg> or
+C<multi_pass_mov_avg>, but they can be used directly as well.
+
+=for usage
 
  moving_average($data, $half_width [, $n_passes ]);
 
@@ -62,43 +59,56 @@ The accumulator for all fixed point types is of type C<int>, and for both floati
 
 =for sig
 
-  Signature: (x(n); double [o]y(n); int half_width)
+ Signature: (x(n); double [o]y(n); int half_width)
+ Types: (float double byte short ushort long)
 
+=for usage
 
+ $y = mov_avg($x, $half_width);
+ mov_avg($x, $y, $half_width);  # all arguments given
+ $y = $x->mov_avg($half_width); # method call
+ $x->mov_avg($y, $half_width);
 
 =for ref
 
 Moving average with a single pass.
 
+=pod
 
+Broadcasts over its inputs.
 
 =for bad
 
-mov_avg ignores the bad-value flag of the input piddles.
-It will set the bad-value flag of all output piddles if the flag is set for any of the input piddles.
-
+C<mov_avg> ignores the bad-value flag of the input ndarrays.
+It will set the bad-value flag of all output ndarrays if the flag is set for any of the input ndarrays.
 
 =cut
 =head2 multi_pass_mov_avg
 
 =for sig
 
-  Signature: (x(n); double [o]y(n); double [t]ytemp(n); int half_width; int n_passes)
+ Signature: (x(n); double [o]y(n); double [t]ytemp(n); int half_width; int n_passes)
+ Types: (float double byte short ushort long)
 
+=for usage
 
+ $y = multi_pass_mov_avg($x, $half_width, $n_passes);
+ multi_pass_mov_avg($x, $y, $half_width, $n_passes);  # all arguments given
+ $y = $x->multi_pass_mov_avg($half_width, $n_passes); # method call
+ $x->multi_pass_mov_avg($y, $half_width, $n_passes);
 
 =for ref
 
 This is the same as C<mov_avg>, except that
-smoothing is repeated n_passes times. Note that storage C<ytemp>
-is created.
+smoothing is repeated n_passes times.
 
+=pod
 
+Broadcasts over its inputs.
 
 =for bad
 
-multi_pass_mov_avg ignores the bad-value flag of the input piddles.
-It will set the bad-value flag of all output piddles if the flag is set for any of the input piddles.
-
+C<multi_pass_mov_avg> ignores the bad-value flag of the input ndarrays.
+It will set the bad-value flag of all output ndarrays if the flag is set for any of the input ndarrays.
 
 =cut
