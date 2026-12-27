@@ -45,16 +45,14 @@ use PDL::Options;
 EO_TOPMATTER
 
 pp_addpm({At => 'Middle'}, <<'EO_MIDDLE');
-
-=head2
-
-The function C<moving_average> calls one of the lower level functions
-C<mov_avg> or C<multi_pass_mov_avg>, but they can be used directly as
-well.
-
 =head2  moving_average
 
 =for ref
+
+Calls one of the lower level functions C<mov_avg> or
+C<multi_pass_mov_avg>, but they can be used directly as well.
+
+=for usage
 
  moving_average($data, $half_width [, $n_passes ]);
 
@@ -86,13 +84,7 @@ sub moving_average {
 
 EO_MIDDLE
 
-
-#our @METHODS = qw( moving_average mov_avg multi_pass_mov_avg );
-#pp_add_exported ( @METHODS );
-
-pp_add_exported qw( moving_average mov_avg multi_pass_mov_avg );
-
-#pp_addpm "our \@METHODS = qw(@METHODS);\n";
+pp_add_exported qw( moving_average );
 
 # generate code to make one pass of moving average.
 # $x is source pdl, $y is target pdl.
@@ -117,8 +109,6 @@ sub gen_onepass {
       }
      }
 }
-
-{ # moving average block
 
  my $code0 = q{
    $TFDBSUL(double,double,int,int,int,int) acc = 0;
@@ -174,15 +164,11 @@ pp_def('multi_pass_mov_avg',
 =for ref
 
 This is the same as C<mov_avg>, except that
-smoothing is repeated n_passes times. Note that storage C<ytemp>
-is created.
+smoothing is repeated n_passes times.
 
 =cut
 
 }
-
- );
-
-}# end moving average block
+);
 
 pp_done();
