@@ -186,3 +186,5 @@ is created.
  );
 
 }# end moving average block
+
+pp_done();
