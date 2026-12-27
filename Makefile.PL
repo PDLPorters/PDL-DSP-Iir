@@ -12,10 +12,11 @@ $hash{LICENSE} = 'perl';
 $hash{AUTHOR} = 'John Lapeyre <jlapeyre@cpan.org>';
 
 $hash{CONFIGURE_REQUIRES}  = {
-  "PDL" => 0,
+  "PDL" => '2.106', # latest at time of writing
 };
 $hash{TEST_REQUIRES}  = {
   "Test::More" => '0.88',
+  "Test::PDL" => 0,
 };
 $hash{PREREQ_PM}  = {
   "Exporter" => 0,
