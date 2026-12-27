@@ -2,7 +2,6 @@ use strict;
 use warnings;
 use PDL::Core::Dev;
 use ExtUtils::MakeMaker;
-use Data::Dumper;
 
 my $package = [qw(iir.pd Iir PDL::DSP::Iir)];
 my %hash = pdlpp_stdargs($package);
@@ -12,9 +11,15 @@ $hash{ABSTRACT_FROM} = 'iir.pd';
 $hash{LICENSE} = 'perl';
 $hash{AUTHOR} = 'John Lapeyre <jlapeyre@cpan.org>';
 
+$hash{CONFIGURE_REQUIRES}  = {
+  "PDL" => 0,
+};
+$hash{TEST_REQUIRES}  = {
+  "Test::More" => '0.88',
+};
 $hash{PREREQ_PM}  = {
-    "Exporter" => 0,
-    "PDL" => 0
+  "Exporter" => 0,
+  "PDL" => 0,
 };
 
 my $package_name = $package->[2];
