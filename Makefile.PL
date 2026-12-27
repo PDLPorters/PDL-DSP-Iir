@@ -17,6 +17,23 @@ $hash{PREREQ_PM}  = {
     "PDL" => 0
 };
 
+my $package_name = $package->[2];
+(my $repo = $package_name) =~ s#::#-#g;
+$repo = "PDLPorters/$repo";
+$hash{META_MERGE}  = {
+  "meta-spec" => { version => 2 },
+  resources => {
+    homepage => 'http://pdl.perl.org/',
+    bugtracker  => {web=>"https://github.com/$repo/issues"},
+    repository  => {
+      url => "git://github.com/$repo.git",
+      type => 'git',
+      web => "https://github.com/$repo",
+    },
+    x_IRC => 'irc://irc.perl.org/#pdl',
+  },
+};
+
 sub MY::postamble {pdlpp_postamble($package)};
 
 WriteMakefile( %hash );
