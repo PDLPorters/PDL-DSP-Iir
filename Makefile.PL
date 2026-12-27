@@ -1,10 +1,11 @@
+use strict;
+use warnings;
 use PDL::Core::Dev;
 use ExtUtils::MakeMaker;
 use Data::Dumper;
-PDL::Core::Dev->import();
-   
-$package = ["iir.pd",Iir,PDL::DSP::Iir];
-%hash = pdlpp_stdargs($package);
+
+my $package = [qw(iir.pd Iir PDL::DSP::Iir)];
+my %hash = pdlpp_stdargs($package);
 
 $hash{VERSION_FROM} = 'iir.pd';
 $hash{ABSTRACT_FROM} = 'iir.pd';
@@ -15,10 +16,6 @@ $hash{PREREQ_PM}  = {
     "Exporter" => 0,
     "PDL" => 0
 };
-
-
-
-#$hash{INST_LIBDIR}
 
 sub MY::postamble {pdlpp_postamble($package)};
 
