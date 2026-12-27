@@ -35,8 +35,6 @@ IIR filters, so it is included here.
 
 =cut
 
-$PDL::onlinedoc->scan(__FILE__) if $PDL::onlinedoc;
-
 use strict;
 use warnings;
 
